@@ -47,28 +47,34 @@ export function AppShell({ initialCounts, children }: AppShellProps) {
   const [bootstrappedCounts, setBootstrappedCounts] =
     React.useState<WorkspaceSummaryCounts | null>(null);
 
-  const counts = initialCounts.workspaceId
-    ? initialCounts
-    : (bootstrappedCounts ?? initialCounts);
+  const counts = bootstrappedCounts ?? initialCounts;
 
-  // Ensure an isolated anonymous workspace cookie exists on first visit
-  React.useEffect(() => {
-    if (initialCounts.workspaceId) return;
-    let active = true;
+  const refreshSummary = React.useCallback(() => {
     fetch("/api/workspace", { method: "GET", credentials: "same-origin" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (active && data?.summary) {
+        if (data?.summary) {
           setBootstrappedCounts(data.summary);
         }
       })
       .catch(() => {
-        // Non-blocking on initial shell mount; pages surface API errors directly
+        // Non-blocking on shell sync
       });
-    return () => {
-      active = false;
-    };
-  }, [initialCounts.workspaceId]);
+  }, []);
+
+  // Ensure an isolated anonymous workspace cookie exists on first visit
+  React.useEffect(() => {
+    if (!initialCounts.workspaceId) {
+      refreshSummary();
+    }
+  }, [initialCounts.workspaceId, refreshSummary]);
+
+  // Listen for cross-page mutations (imports, review resolutions, resets)
+  React.useEffect(() => {
+    const handler = () => refreshSummary();
+    window.addEventListener("propertytrust:refresh", handler);
+    return () => window.removeEventListener("propertytrust:refresh", handler);
+  }, [refreshSummary]);
 
   const shortWorkspace = counts.workspaceId
     ? counts.workspaceId.slice(0, 8)
