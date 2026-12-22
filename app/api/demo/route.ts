@@ -9,6 +9,7 @@ import {
   ingestCsvIntoWorkspace,
   type DatasetKind,
 } from "@/lib/ingestion/ingest-service";
+import { enrichPendingReviewsWithAi } from "@/lib/review/review-service";
 
 export const dynamic = "force-dynamic";
 
@@ -51,9 +52,19 @@ export async function POST(request: NextRequest) {
       datasetKind: selected.kind,
     });
 
-    const response = NextResponse.json(result, {
-      status: result.alreadyImported ? 200 : 201,
-    });
+    const aiEnrichment =
+      !result.alreadyImported && result.createdReviewItemIds.length > 0
+        ? await enrichPendingReviewsWithAi(
+            workspaceId,
+            result.createdReviewItemIds,
+            6
+          )
+        : { attempted: 0, completed: 0, unavailable: 0 };
+
+    const response = NextResponse.json(
+      { ...result, aiEnrichment },
+      { status: result.alreadyImported ? 200 : 201 }
+    );
     return attachWorkspaceCookie(response, workspaceId);
   } catch (err) {
     const message =
