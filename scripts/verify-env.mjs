@@ -91,7 +91,7 @@ try {
 
 // 5. Test Gemini API structured JSON call
 let aiOk = false;
-const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 console.log(`\n5. Testing Gemini API (${model}) structured JSON output...`);
 try {
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
