@@ -279,7 +279,7 @@ export function PropertiesClient() {
                       | "all_with_status"
                   )
                 }
-                className="h-9 rounded-md border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+                className="h-9 max-w-full rounded-md border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
               >
                 <option value="exclude_quarantined">
                   Exclude Quarantined &amp; Conflicts ({counts.total - counts.quarantined - counts.needs_review})

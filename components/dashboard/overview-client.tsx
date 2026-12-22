@@ -396,7 +396,7 @@ export function OverviewClient() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-3">
-                <div className="flex items-end gap-4">
+                <div className="flex flex-wrap items-end gap-3 sm:gap-4">
                   <div>
                     <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
                       Before (Raw)

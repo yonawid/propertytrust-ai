@@ -592,7 +592,7 @@ function ReviewCard({
                 {item.primaryRawRecords.map((raw) => (
                   <div
                     key={raw.id}
-                    className="rounded border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-[11px] text-slate-700"
+                    className="break-words rounded border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-[11px] text-slate-700"
                   >
                     <strong>{raw.normalized_source}</strong> ({raw.raw_record_id}):
                     addr={raw.raw_payload.address}, price=
